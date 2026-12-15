@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2153
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.telecomengineeringisco2153.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2153")
+  (:iri-base "https://itonami.cloud/ns/telecom-engineering-isco-2153#")
+
+  (class :telecom-engineering-isco-2153/TelecomEngineer
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-isco-2153/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-isco-2153/entityId)
+    (:required [:telecom-engineering-isco-2153/entityId :telecom-engineering-isco-2153/name :telecom-engineering-isco-2153/iscoCode :telecom-engineering-isco-2153/licenseNumber :telecom-engineering-isco-2153/registrationDate :telecom-engineering-isco-2153/activeStatus])
+    (:invariant "proposedMarginDb >= minimumMarginDb")
+    (:meaning "Hard invariant enforcing that proposed link margin must be greater than or equal to the registered minimum margin."))
+
+  (class :telecom-engineering-isco-2153/RadioLink
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-isco-2153/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-isco-2153/entityId)
+    (:required [:telecom-engineering-isco-2153/entityId :telecom-engineering-isco-2153/linkName :telecom-engineering-isco-2153/carrierFrequencyMhz :telecom-engineering-isco-2153/minimumMarginDb :telecom-engineering-isco-2153/bandwidthMhz :telecom-engineering-isco-2153/registrationDate])
+    (:invariant "frequencyRangeStartMHz <= proposedCarrierFrequencyMHz <= frequencyRangeEndMHz")
+    (:meaning "Hard invariant enforcing that the proposed carrier frequency falls within the allocated spectrum range."))
+
+  (class :telecom-engineering-isco-2153/SpectrumAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-isco-2153/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-isco-2153/entityId)
+    (:required [:telecom-engineering-isco-2153/entityId :telecom-engineering-isco-2153/grantNumber :telecom-engineering-isco-2153/frequencyRangeStartMhz :telecom-engineering-isco-2153/frequencyRangeEndMhz :telecom-engineering-isco-2153/issuingAuthority :telecom-engineering-isco-2153/expiryDate])
+    (:invariant "humanApprovalRequired == true implies decisionOutcome must not be 'approve' without explicit sign-off")
+    (:meaning "StateGraph interrupt node requiring human approval before a governance decision is committed."))
+
+  (class :telecom-engineering-isco-2153/LinkMarginProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-isco-2153/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-isco-2153/entityId)
+    (:required [:telecom-engineering-isco-2153/entityId :telecom-engineering-isco-2153/proposedMarginDb :telecom-engineering-isco-2153/proposedCarrierFrequencyMhz :telecom-engineering-isco-2153/calculationTimestamp :telecom-engineering-isco-2153/physicsModelVersion])
+    (:invariant "abs(measuredMarginDb - proposedMarginDb) <= toleranceDb")
+    (:meaning "Validation step ensuring measured physics values are consistent with the proposed model."))
+
+  (class :telecom-engineering-isco-2153/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-isco-2153/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-isco-2153/entityId)
+    (:required [:telecom-engineering-isco-2153/entityId :telecom-engineering-isco-2153/decisionOutcome :telecom-engineering-isco-2153/decisionTimestamp :telecom-engineering-isco-2153/governorId :telecom-engineering-isco-2153/humanApprovalRequired])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An approve or hold decision made by the governor on a link margin proposal."))
+
+  (class :telecom-engineering-isco-2153/PhysicsMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-isco-2153/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-isco-2153/entityId)
+    (:required [:telecom-engineering-isco-2153/entityId :telecom-engineering-isco-2153/measuredMarginDb :telecom-engineering-isco-2153/measuredFrequencyMhz :telecom-engineering-isco-2153/measurementTimestamp :telecom-engineering-isco-2153/probeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical measurement taken by the robotics probe for RF link validation."))
+
+  (relation :telecom-engineering-isco-2153/engineerManagesLink
+    (:from :telecom-engineering-isco-2153/TelecomEngineer)
+    (:to :telecom-engineering-isco-2153/RadioLink)
+    (:foreign-key :telecom-engineering-isco-2153/entityId))
+
+  (relation :telecom-engineering-isco-2153/linkUsesSpectrum
+    (:from :telecom-engineering-isco-2153/RadioLink)
+    (:to :telecom-engineering-isco-2153/SpectrumAllocation)
+    (:foreign-key :telecom-engineering-isco-2153/entityId))
+
+  (relation :telecom-engineering-isco-2153/proposalForLink
+    (:from :telecom-engineering-isco-2153/LinkMarginProposal)
+    (:to :telecom-engineering-isco-2153/RadioLink)
+    (:foreign-key :telecom-engineering-isco-2153/entityId))
+
+  (relation :telecom-engineering-isco-2153/decisionOnProposal
+    (:from :telecom-engineering-isco-2153/GovernanceDecision)
+    (:to :telecom-engineering-isco-2153/LinkMarginProposal)
+    (:foreign-key :telecom-engineering-isco-2153/entityId))
+
+  (relation :telecom-engineering-isco-2153/measurementOfProposal
+    (:from :telecom-engineering-isco-2153/PhysicsMeasurement)
+    (:to :telecom-engineering-isco-2153/LinkMarginProposal)
+    (:foreign-key :telecom-engineering-isco-2153/entityId))
+
+  (action :telecom-engineering-isco-2153/register-engineer
+    (:target :telecom-engineering-isco-2153/TelecomEngineer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new telecommunications engineer with ISCO-08 2153 classification."))
+
+  (action :telecom-engineering-isco-2153/submit-margin-proposal
+    (:target :telecom-engineering-isco-2153/LinkMarginProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a link margin proposal for governance review against RF physics invariants."))
+
+  (action :telecom-engineering-isco-2153/govern-proposal
+    (:target :telecom-engineering-isco-2153/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor decision (approve or hold) on a submitted margin proposal."))
+
+  (action :telecom-engineering-isco-2153/record-physics-measurement
+    (:target :telecom-engineering-isco-2153/PhysicsMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a physical-AI probe measurement for RF link validation."))
+
+  (action :telecom-engineering-isco-2153/allocate-spectrum
+    (:target :telecom-engineering-isco-2153/SpectrumAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new spectrum allocation grant for use by radio links."))
+
+)

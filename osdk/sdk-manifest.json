@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-215-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2153",
+  "ontologySha256": "15b506b3a3d3befe1ecefc93387330fee057473d5af8d124b6d191f22d75d06c",
+  "ontologyMetadataSha256": "c7a46bddc2ad3e3a6195ae9af4072c4f85f7ca7f0d320f7c0ac6e93690c7ba22",
+  "sdkTreeSha256": "83765d89f51ab783bec9228db3a867bd1bafb186790aac445e1bd2948a3167a9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "82b0d37483294d8a09ca287ab577ef84676e52f2b2d3cebe075b5ab0587d1507"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "67e3f4e70e6c626a1f223d9d3186b12687533d198f766985190132ab8c1a7077"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0f8f137b71791c368fcaa2163a71edd65f0554354da735fe3727c7ff00d6a633"
+    },
+    {
+      "path": "sdk/ontology/actions/allocateSpectrum.ts",
+      "sha256": "db93d9a33c5cc315a3fcaad4174b96ae442084ad10f217a377fd1f72c1701188"
+    },
+    {
+      "path": "sdk/ontology/actions/governProposal.ts",
+      "sha256": "07fca1654100bb6246c745f2bc2122ecef0aab0e89a9473f4773a05cafc747e3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPhysicsMeasurement.ts",
+      "sha256": "a091a19272c29a086e924b7ebd49efe793778d4a3db9a5d408d9c60fecb8db36"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEngineer.ts",
+      "sha256": "d6193b8eb7c53b3bf3e11c7f7c991654056d8e3bbf72a633516eda95c7028dc9"
+    },
+    {
+      "path": "sdk/ontology/actions/submitMarginProposal.ts",
+      "sha256": "30d5e10d03b89e714047ac9d2788a3c4867b6252cd2e2635ac85e87351e096c1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8f9c8951998ae90c3e10878f49b732f479bff08fa7da7f536ff2ea0c4b85f0d6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a467b515161662a556731bd4f30a3b18fcf1d680b0eaf78955d3c261216bfe4c"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "b1abe62ff1f0c58e53b2e04509fae3a515a9e1c1a21623e894459e126da4532f"
+    },
+    {
+      "path": "sdk/ontology/objects/LinkMarginProposal.ts",
+      "sha256": "9831b658cbd734737e894dfcbb8648f60e34d9c6c12ae158ad9ffda5c5f176e8"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsMeasurement.ts",
+      "sha256": "c4ca858203736c7c0f0ba7620e057603a021f4afe53b6b1820fc3967ef1af39b"
+    },
+    {
+      "path": "sdk/ontology/objects/RadioLink.ts",
+      "sha256": "884045ca3e3082c13bb177e688980b86dcf4de60211c0289447c5c7605aa2731"
+    },
+    {
+      "path": "sdk/ontology/objects/SpectrumAllocation.ts",
+      "sha256": "30e4856eba1eae8a05fe2e4678444132cac9f2b348c6ad08930e14bc58399083"
+    },
+    {
+      "path": "sdk/ontology/objects/TelecomEngineer.ts",
+      "sha256": "b13ac247fccdac409cb78f5bdd1a648f96478d0c1f687c579940ced2bff96c97"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

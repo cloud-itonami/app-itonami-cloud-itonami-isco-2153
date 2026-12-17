@@ -1,5 +1,3 @@
-export { allocateSpectrum } from './actions/allocateSpectrum.js';
-export { governProposal } from './actions/governProposal.js';
-export { recordPhysicsMeasurement } from './actions/recordPhysicsMeasurement.js';
-export { registerEngineer } from './actions/registerEngineer.js';
-export { submitMarginProposal } from './actions/submitMarginProposal.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RadioLink } from './RadioLink.js';
+import type { Isco2153ConceptNode } from './Isco2153ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TelecomEngineer {
+export namespace Isco2153CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoCode'
-    | 'licenseNumber'
-    | 'name'
-    | 'registrationDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedLinks: RadioLink.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2153ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace TelecomEngineer {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace TelecomEngineer {
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'MappingRelation'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace TelecomEngineer {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TelecomEngineer, TelecomEngineer.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2153CrosswalkEdge, Isco2153CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelecomEngineer.Props = keyof TelecomEngineer.Props,
-  > = $Osdk.Instance<TelecomEngineer, OPTIONS, K>;
+    K extends keyof Isco2153CrosswalkEdge.Props = keyof Isco2153CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2153CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelecomEngineer.Props = keyof TelecomEngineer.Props,
+    K extends keyof Isco2153CrosswalkEdge.Props = keyof Isco2153CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TelecomEngineer extends $ObjectTypeDefinition {
+export interface Isco2153CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TelecomEngineer';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2153CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TelecomEngineer.ObjectSet;
-    props: TelecomEngineer.Props;
-    linksType: TelecomEngineer.Links;
-    strictProps: TelecomEngineer.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TelecomEngineer';
-    description: 'A licensed or community-registered engineer responsible for designing and maintaining telecommunications links.';
-    displayName: 'Telecommunications Engineer';
+    objectSet: Isco2153CrosswalkEdge.ObjectSet;
+    props: Isco2153CrosswalkEdge.Props;
+    linksType: Isco2153CrosswalkEdge.Links;
+    strictProps: Isco2153CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2153CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2153 concepts to external registries.';
+    displayName: 'ISCO-2153 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface TelecomEngineer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedLinks: $ObjectMetadata.Link<RadioLink, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2153ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface TelecomEngineer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface TelecomEngineer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'MappingRelation'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'RepositoryAnchorId'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'TargetConceptCode'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface TelecomEngineer extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TelecomEngineer';
+    rid: 'ri.Isco2153CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TelecomEngineer = {
+export const Isco2153CrosswalkEdge = {
   type: 'object',
-  apiName: 'TelecomEngineer',
+  apiName: 'Isco2153CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TelecomEngineer',
+    rid: 'ri.Isco2153CrosswalkEdge',
   },
-} satisfies TelecomEngineer & { internalDoNotUseMetadata: { rid: string } } as TelecomEngineer;
+} satisfies Isco2153CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2153CrosswalkEdge;
